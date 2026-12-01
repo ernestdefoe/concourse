@@ -50,7 +50,17 @@
                 "name": "fas fa-table-columns",
                 "backgroundColor": "#1f1f1f",
                 "color": "#f5b041"
-            }
+            },
+            "optional-dependencies": [
+                "flarum/tags",
+                "flarum/likes",
+                "flarum/messages",
+                "flarum/subscriptions",
+                "ernestdefoe/backdrop",
+                "sycho/flarum-profile-cover",
+                "fof/forum-widgets-core",
+                "ernestdefoe/wardrobe"
+            ]
         }
     },
     "support": {
