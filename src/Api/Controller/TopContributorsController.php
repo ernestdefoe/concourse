@@ -18,7 +18,7 @@ use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 
 /**
- * GET /api/concourse/top-contributors?period=day|week|month|year
+ * GET /api/concourse/top-contributors?period=day|week|month|year.
  *
  * A plain JSON shape rather than a JSON:API document: the widget draws a
  * face, a name and a number per person, and has no use for a full user
