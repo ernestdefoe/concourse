@@ -11,6 +11,7 @@ namespace ErnestDefoe\Concourse;
 
 use Flarum\Extension\ExtensionManager;
 use Flarum\Http\RequestUtil;
+use Illuminate\Contracts\Container\Container;
 use Psr\Http\Message\ServerRequestInterface;
 
 /**
@@ -39,7 +40,11 @@ class ActiveTheme
     /** Decided for the forum page being rendered in this process, if any. */
     private ?bool $page = null;
 
-    public function __construct(protected ExtensionManager $extensions)
+    /**
+     * The container is injected because Wardrobe's registry is optional and
+     * named only as a string: it is made only once Wardrobe is enabled.
+     */
+    public function __construct(protected ExtensionManager $extensions, protected Container $container)
     {
     }
 
@@ -63,7 +68,7 @@ class ActiveTheme
             return true;
         }
 
-        $registry = resolve(self::REGISTRY);
+        $registry = $this->container->make(self::REGISTRY);
 
         if (! in_array(self::ID, $registry->ids(), true)) {
             return true;

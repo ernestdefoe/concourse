@@ -23,7 +23,6 @@ use Flarum\Extend;
 use Flarum\Extension\ExtensionManager;
 use Flarum\Frontend\Document;
 use Flarum\Settings\SettingsRepositoryInterface;
-use Flarum\Tags\Tag;
 use Illuminate\Contracts\Filesystem\Factory as Filesystems;
 use Psr\Http\Message\ServerRequestInterface;
 
@@ -206,7 +205,7 @@ return [
                         ->type('tags')
                         ->includable()
                         ->visible(fn ($forum, Context $context) => resolve(ActiveTheme::class)->isActive($context->request))
-                        ->get(fn ($forum, Context $context) => Tag::whereVisibleTo($context->getActor())
+                        ->get(fn ($forum, Context $context) => \Flarum\Tags\Tag::whereVisibleTo($context->getActor())
                             ->whereNotNull('parent_id')
                             ->whereNotNull('position')
                             ->with('parent')

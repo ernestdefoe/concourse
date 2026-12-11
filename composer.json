@@ -26,6 +26,8 @@
         "ernestdefoe/wardrobe": "<1.1.7"
     },
     "suggest": {
+        "flarum/approval": "Leaves unapproved posts out of the contributor counts",
+        "ernestdefoe/bespoke": "Concourse widgets inside Bespoke's layout",
         "flarum/tags": "The tag tree in the left sidebar and the tag page header.",
         "flarum/likes": "Like counts on discussion rows, and Top Contributors ranked by likes received.",
         "flarum/messages": "The Messages tab on phones.",
@@ -62,7 +64,9 @@
                 "ernestdefoe/backdrop",
                 "sycho/flarum-profile-cover",
                 "fof/forum-widgets-core",
-                "ernestdefoe/wardrobe"
+                "ernestdefoe/wardrobe",
+                "flarum/approval",
+                "ernestdefoe/bespoke"
             ]
         }
     },
