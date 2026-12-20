@@ -42,7 +42,8 @@
   display: flex;
   align-items: flex-start;
   gap: 14px;
-  padding: 16px 16px 16px 20px;
+  padding-block: 16px;
+  padding-inline: 20px 16px;
 }
 
 .ConcourseHead-icon {
@@ -251,17 +252,17 @@
 
   .ConcourseFace {
     --face-size: 22px;
-    margin-left: -6px;
+    margin-inline-start: -6px;
     box-shadow: 0 0 0 2px var(--cc-card);
 
     &:first-child {
-      margin-left: 0;
+      margin-inline-start: 0;
     }
   }
 }
 
 .ConcourseParticipants-more {
-  margin-left: 6px;
+  margin-inline-start: 6px;
   font-size: 11px;
   color: var(--cc-muted);
 }
@@ -546,7 +547,7 @@
 // Tags in the row's info line, the way Central drew them: a small square in
 // the tag's colour and its name, inline before "replied".
 .IndexPage .DiscussionListItem-title {
-  margin-right: 0 !important;
+  margin-inline-end: 0 !important;
 }
 
 .IndexPage .DiscussionListItem-info > .item-tags {
@@ -555,7 +556,8 @@
   overflow: visible !important;
   -webkit-mask-image: none !important;
   mask-image: none !important;
-  margin: 0 8px 0 0;
+  margin-block: 0;
+  margin-inline: 0 8px;
 
   .TagsLabel {
     display: inline-flex;

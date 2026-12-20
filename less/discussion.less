@@ -129,10 +129,10 @@
     .ConcourseFace {
       --face-size: 28px;
       box-shadow: 0 0 0 2px var(--cc-soft);
-      margin-left: -8px;
+      margin-inline-start: -8px;
 
       &:first-child {
-        margin-left: 0;
+        margin-inline-start: 0;
       }
     }
   }
@@ -211,27 +211,28 @@
   }
 
   .ConcourseScrubber-when {
-    margin-left: 8px;
+    margin-inline-start: 8px;
     font-size: 12px;
     color: var(--cc-muted);
   }
 
   .Scrubber-scrollbar {
-    margin: 8px 0 8px 12px;
+    margin-block: 8px;
+    margin-inline: 12px 0;
   }
 
   // A thicker rail; read in the dark ink, unread in the accent.
   .Scrubber-before,
   .Scrubber-after {
-    border-left: 3px solid var(--cc-rail-track);
-    margin-left: -1px;
+    border-inline-start: 3px solid var(--cc-rail-track);
+    margin-inline-start: -1px;
   }
 
   .Scrubber-unread {
-    border-left: 3px solid var(--cc-accent);
-    margin-left: -1px;
+    border-inline-start: 3px solid var(--cc-accent);
+    margin-inline-start: -1px;
     background: none;
-    padding-left: 18px;
+    padding-inline-start: 18px;
     color: var(--cc-accent);
     text-transform: none;
     font-size: 11px;
@@ -244,7 +245,7 @@
     position: relative;
     width: 3px;
     height: 100%;
-    margin-left: -1px;
+    margin-inline-start: -1px;
     border-radius: 2px;
     background: var(--cc-handle);
 
@@ -252,10 +253,11 @@
       content: '';
       position: absolute;
       top: 50%;
-      left: 50%;
+      inset-inline-start: 50%;
       width: 13px;
       height: 13px;
-      margin: -6.5px 0 0 -6.5px;
+      margin-block: -6.5px 0;
+      margin-inline: -6.5px 0;
       border-radius: 50%;
       background: var(--cc-card);
       border: 3px solid var(--cc-handle);
@@ -265,7 +267,7 @@
 
   // The label beside the handle, as a small white card.
   .Scrubber-info {
-    left: 20px;
+    inset-inline-start: 20px;
     width: auto;
     margin-top: -18px;
     padding: 4px 10px;

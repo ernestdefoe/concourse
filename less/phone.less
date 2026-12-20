@@ -7,8 +7,8 @@
   .ConcourseShell-tabbar {
     display: block;
     position: fixed;
-    left: 0;
-    right: 0;
+    inset-inline-start: 0;
+    inset-inline-end: 0;
     bottom: 0;
     z-index: calc(~'var(--zindex-header) + 2');
   }
@@ -62,7 +62,7 @@
   .ConcourseTab-badge {
     position: absolute;
     top: -6px;
-    left: 12px;
+    inset-inline-start: 12px;
     min-width: 16px;
     height: 16px;
     padding: 0 4px;
@@ -87,20 +87,26 @@
     font-size: 18px;
   }
 
-  // The drawer: the sidebar slid in from the left.
+  // The drawer: the sidebar slid in from the start edge.
   .ConcourseShell-sidebar {
     display: block;
     position: fixed;
     top: 0;
-    left: 0;
+    inset-inline-start: 0;
     bottom: calc(64px + env(safe-area-inset-bottom));
     width: ~"min(320px, 86vw)";
     z-index: calc(~'var(--zindex-header) + 3');
     background: var(--cc-page);
-    border-right: 1px solid var(--cc-line);
+    border-inline-end: 1px solid var(--cc-line);
     transform: translateX(-100%);
     transition: transform 0.2s ease;
     visibility: hidden;
+
+    // The drawer sits on the start edge, so it hides off that side: the right one in a
+    // right-to-left forum. Before the open rule, which wins at the same specificity.
+    &:dir(rtl) {
+      transform: translateX(100%);
+    }
 
     .concourse-drawer-open & {
       transform: none;
@@ -132,7 +138,7 @@
     line-height: 21px;
   }
   .IndexPage .DiscussionListItem-main {
-    padding-right: 0;
+    padding-inline-end: 0;
   }
   .IndexPage .DiscussionListItem-stats {
     position: static;

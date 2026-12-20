@@ -104,7 +104,7 @@ html[data-theme] body {
     .NotificationsDropdown-unread,
     .DialogsDropdown-unread {
       top: 4px;
-      right: 4px;
+      inset-inline-end: 4px;
       min-width: 16px;
       height: 16px;
       padding: 0 4px;
@@ -175,10 +175,10 @@ html[data-theme] body {
   .App-content .container {
     width: auto;
     max-width: none;
-    margin-left: 0;
-    margin-right: 0;
-    padding-left: 0;
-    padding-right: 0;
+    margin-inline-start: 0;
+    margin-inline-end: 0;
+    padding-inline-start: 0;
+    padding-inline-end: 0;
   }
 
   // The composer is fixed to the window, so it is lined up with the column
@@ -187,8 +187,8 @@ html[data-theme] body {
     width: auto;
     max-width: var(--cc-max);
     margin: 0 auto;
-    padding-left: calc(var(--cc-gutter) + var(--cc-nav-w) + var(--cc-gap));
-    padding-right: var(--cc-gutter);
+    padding-inline-start: calc(var(--cc-gutter) + var(--cc-nav-w) + var(--cc-gap));
+    padding-inline-end: var(--cc-gutter);
   }
 }
 
@@ -196,10 +196,10 @@ html[data-theme] body {
   .App-content {
     grid-template-columns: var(--cc-rail-w) minmax(0, 1fr);
     column-gap: 1rem;
-    padding-left: 6px;
+    padding-inline-start: 6px;
   }
   .App-composer .container {
-    padding-left: calc(6px + var(--cc-rail-w) + 1rem);
+    padding-inline-start: calc(6px + var(--cc-rail-w) + 1rem);
   }
 }
 
@@ -329,6 +329,11 @@ html[data-theme] body {
 
   .collapsed & {
     transform: rotate(-90deg);
+
+    // A closed section's chevron points the reading way: left in a right-to-left forum.
+    &:dir(rtl) {
+      transform: rotate(90deg);
+    }
   }
 }
 
@@ -389,9 +394,10 @@ html[data-theme] body {
 
 // Children hang under their parent on a hairline, in a smaller size.
 .ConcourseTags-children {
-  margin: 0 0 6px 33px;
-  padding-left: 14px;
-  border-left: 1px solid var(--cc-line);
+  margin-block: 0 6px;
+  margin-inline: 33px 0;
+  padding-inline-start: 14px;
+  border-inline-start: 1px solid var(--cc-line);
 
   .ConcourseTag {
     min-height: 30px;
