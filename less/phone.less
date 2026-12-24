@@ -114,8 +114,10 @@
     }
   }
 
+  // An open drawer keeps a swipe to itself, so the page behind stays put.
   .ConcourseSidebar {
     padding: 16px 10px;
+    overscroll-behavior: contain;
   }
 
   .ConcourseShell-scrim {

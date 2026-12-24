@@ -219,7 +219,8 @@ html[data-theme] body {
   display: flex;
   flex-direction: column;
   overflow-y: auto;
-  overscroll-behavior: contain;
+  // No `overscroll-behavior: contain`: Chrome applies it even when a short
+  // menu has nothing to scroll, so the page stood still under the pointer.
   padding: 24px 0;
   box-sizing: border-box;
   scrollbar-width: thin;
