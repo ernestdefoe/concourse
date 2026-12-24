@@ -25,6 +25,7 @@ use Flarum\Frontend\Document;
 use Flarum\Settings\SettingsRepositoryInterface;
 use Illuminate\Contracts\Filesystem\Factory as Filesystems;
 use Psr\Http\Message\ServerRequestInterface;
+use Tobyz\JsonApiServer\Context as JsonApiContext;
 
 /**
  * The relations a page of Concourse rows reads, for the visitor on Concourse.
@@ -33,7 +34,7 @@ use Psr\Http\Message\ServerRequestInterface;
  * posts' like counts grouped by post, and at most five people per discussion
  * through a per-discussion row limit (plus one query for their accounts).
  */
-$rowRelations = function (Context $context, bool $listing): array {
+$rowRelations = function (JsonApiContext $context, bool $listing): array {
     if (! resolve(ActiveTheme::class)->isActive($context->request)) {
         return [];
     }
@@ -182,11 +183,11 @@ return [
     (new Extend\ApiResource(Resource\DiscussionResource::class))
         ->fields(Api\DiscussionResourceFields::class)
         ->endpoint('index', fn (Endpoint\Index $endpoint) => $endpoint->eagerLoad(
-            fn (array $included, Context $context) => $rowRelations($context, true)
+            fn (array $included, JsonApiContext $context) => $rowRelations($context, true)
         ))
         // The discussion page's side panel shows the same faces.
         ->endpoint('show', fn (Endpoint\Show $endpoint) => $endpoint->eagerLoad(
-            fn (array $included, Context $context) => $rowRelations($context, false)
+            fn (array $included, JsonApiContext $context) => $rowRelations($context, false)
         )),
 
     /*
